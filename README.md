@@ -1,4 +1,6 @@
-# Battery Dispatch MPC
+<h1 align="center">Battery Dispatch MPC</h1>
+
+<p align="center"><a href="https://limingrui679-design.github.io/battery-dispatch-mpc/"><strong>Open the results explorer</strong></a> · <a href="comparisons/README.md">Reference comparison</a> · <a href=".github/workflows/verify.yml">Verification</a></p>
 
 When a day-ahead electricity price misses the market, should a storage operator change a battery's schedule? This project replays 96 held-out operating dates in three New York price zones. An hourly feedback controller must decide whether the price information available at that moment is worth a change in stored energy. Each policy starts and finishes with 0.5 MWh in the same simulated 1 MWh battery.
 
