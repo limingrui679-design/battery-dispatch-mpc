@@ -1,6 +1,7 @@
 PYTHON ?= python
 .PHONY: verify reproduce sources analyze
 verify:
+	$(PYTHON) -m unittest tools.test_source
 	$(PYTHON) -m tools.audit
 reproduce:
 	$(PYTHON) -m tools.reproduce

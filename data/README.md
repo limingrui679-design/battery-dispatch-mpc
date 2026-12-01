@@ -1,6 +1,6 @@
 # NYISO hourly prices
 
-The New York Independent System Operator publishes daily zonal locational-based marginal prices for the day-ahead market and time-weighted integrated hourly real-time prices. Use the archived monthly ZIPs for 2023 and 2024. The source field is `LBMP ($/MWHr)`. `tools/source.py` converts the published decimal prices to integer cents and matches local delivery date, hour and zone. Retained zones are West (`WEST`), New York City (`N.Y.C.`) and Long Island (`LONGIL`). [NYISO market data](https://mis.nyiso.com/public/menu.htm) · [NYISO market participant guides](https://www.nyiso.com/manuals-tech-bulletins-user-guides)
+The New York Independent System Operator publishes daily zonal locational-based marginal prices for the day-ahead market and time-weighted integrated hourly real-time prices. Use the archived monthly ZIPs for 2023 and 2024. The source field is `LBMP ($/MWHr)`. `tools/source.py` converts the published decimal prices to integer cents and matches local delivery date, hour and zone. Retained zones are West (`WEST`), New York City (`N.Y.C.`) and Long Island (`LONGIL`). [Day-ahead zonal prices](https://mis.nyiso.com/public/P-2Alist.htm) · [Integrated real-time zonal prices](https://mis.nyiso.com/public/P-4Alist.htm)
 
 | File | Contents |
 |---|---|

@@ -27,12 +27,18 @@ def read_archive(url, attempt):
     pieces = bytearray()
     size = None
     for part in range(36):
-        headers = {"Accept-Encoding": "identity"}
+        headers = {
+            "Accept-Encoding": "identity",
+            "User-Agent": "BatteryDispatchMPC/1.0 (research data replay)",
+        }
         if pieces:
             headers["Range"] = f"bytes={len(pieces)}-"
-        request = urllib.request.Request(
-            url + f"?market_archive={attempt}-{part}", headers=headers
+        address = (
+            url
+            if attempt == 0 and part == 0
+            else url + f"?market_archive={attempt}-{part}"
         )
+        request = urllib.request.Request(address, headers=headers)
         with urllib.request.urlopen(request, timeout=45) as response:
             if response.status == 206:
                 span = re.fullmatch(

@@ -1,0 +1,61 @@
+{
+  "complete_dates": 727,
+  "excluded_days": [
+    {
+      "day": "2023-03-12",
+      "source_row_counts": {
+        "LONGIL/da": 23,
+        "LONGIL/rt": 23,
+        "N.Y.C./da": 23,
+        "N.Y.C./rt": 23,
+        "WEST/da": 23,
+        "WEST/rt": 23
+      }
+    },
+    {
+      "day": "2023-11-05",
+      "source_row_counts": {
+        "LONGIL/da": 25,
+        "LONGIL/rt": 25,
+        "N.Y.C./da": 25,
+        "N.Y.C./rt": 25,
+        "WEST/da": 25,
+        "WEST/rt": 25
+      }
+    },
+    {
+      "day": "2024-03-10",
+      "source_row_counts": {
+        "LONGIL/da": 23,
+        "LONGIL/rt": 23,
+        "N.Y.C./da": 23,
+        "N.Y.C./rt": 23,
+        "WEST/da": 23,
+        "WEST/rt": 23
+      }
+    },
+    {
+      "day": "2024-11-03",
+      "source_row_counts": {
+        "LONGIL/da": 25,
+        "LONGIL/rt": 25,
+        "N.Y.C./da": 25,
+        "N.Y.C./rt": 25,
+        "WEST/da": 25,
+        "WEST/rt": 25
+      }
+    }
+  ],
+  "matched_zone_hours": 52344,
+  "raw_source_rows_for_three_zones": {
+    "da": 52632,
+    "rt": 52632
+  },
+  "source_dates": 731,
+  "uncompressed_sha256": "cb15f5c58981573f3ac4022f6be9710097e996b95fe6ecba5069ff28558df572",
+  "zones": [
+    "WEST",
+    "N.Y.C.",
+    "LONGIL"
+  ]
+}
