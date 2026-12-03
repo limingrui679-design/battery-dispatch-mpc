@@ -27,6 +27,18 @@ A controller parameter sets how many hours elapse before a real-time settlement 
 
 The backtest uses historical prices and simulates the publication delay and battery actions. A midnight test checks which observations the controller can access when the preceding date is absent. [Four-lag comparison](comparisons/publication-lag.csv) · [Backtest](comparisons/publication_lag.py)
 
+## When should an operator keep the day-ahead schedule?
+
+The following experiment adds a fixed cost whenever the battery changes an hourly instruction. Its controller considers the cost of each remaining change before choosing the next move. All three policies settle at the same real-time prices and pay the same fee for actual changes. The two feedback controllers see the same delayed price signal. The comparison uses three zones on **268 additional 2024 dates** reserved from the original 96-date benchmark.
+
+| Policy at $1 per changed hour | Changed hours per zone-day | Mean net dollars per zone-day |
+|---|---:|---:|
+| Keep the day-ahead schedule | 0.00 | $12.64 |
+| Replan using prices alone | 3.91 | $8.96 |
+| Replan with the cost of schedule changes | 0.23 | $12.32 |
+
+Pricing each revision recovered **$3.36** relative to price-only feedback (paired 95% interval $2.59 to $3.96). Keeping the day-ahead plan earned a further **$0.32** on average ($0.15 to $0.52). The fee-aware controller and fixed plan tied on 215 of the 268 dates. For ordinary price-only feedback, the historical break-even revision cost was just **$0.059 per changed hour**. The four fee levels are modeled operating scenarios. [Full comparison and reproducibility instructions](comparisons/AMENDMENTS.md) · [Settlement intervals and date counts](comparisons/amendment-summary.csv)
+
 ## Run one operating day
 
 ```sh
