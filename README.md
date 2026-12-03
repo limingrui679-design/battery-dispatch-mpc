@@ -19,6 +19,12 @@ At a wear charge of **$5 per MWh of cell-side throughput**, feedback earned **$8
 
 Values are modeled net dollars per battery-day at 0.25 MW rated power. A fifth policy re-solves the plan every hour using unchanged day-ahead prices. Its cash flows match the original plan across every evaluated case. Price records are observed NYISO settlements. Battery actions, wear expenses and cash flows are simulated. Read the [operator memo](OPERATOR_MEMO.md) for the two Long Island dates with the largest opposing outcomes.
 
+## How late can the price signal arrive?
+
+A controller parameter sets how many hours elapse before a real-time settlement error becomes visible. Four scenarios keep the same 96 NYISO dates, three zones, battery and $5/MWh wear charge. At the two-hour assumption, feedback gained $0.898 per battery-day over day-ahead scheduling. With an eight-hour lag the difference was −$0.017. Relative to two hours, the eight-hour mean difference was −$0.916, with a paired date-bootstrap interval of −$2.492 to +$0.163.
+
+The backtest uses historical prices and simulates the publication delay and battery actions. A midnight test checks which observations the controller can access when the preceding date is absent. [Four-lag comparison](comparisons/publication-lag.csv) · [Backtest](comparisons/publication_lag.py)
+
 ## Run one operating day
 
 ```sh

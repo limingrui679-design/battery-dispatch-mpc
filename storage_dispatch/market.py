@@ -96,13 +96,12 @@ def calibrate(records):
     return result
 
 
-def history(by_day, ordinal):
-    """The last public residual at each top-of-hour decision comes from hour t-2."""
+def history(by_day, ordinal, lag=2):
+    """Residual published at hour t is from t-lag; missing preceding dates stay unknown."""
+    if type(lag) is not int or not 1 <= lag <= 24:
+        raise ValueError("publication lag must be 1 to 24 hours")
     today = by_day[ordinal]
     previous = by_day.get(ordinal - 1)
-    prefix = (
-        list(previous[-2:, 1] - previous[-2:, 0])
-        if previous is not None
-        else [np.nan, np.nan]
-    )
-    return np.array(prefix + list(today[:-2, 1] - today[:-2, 0]), dtype=float)
+    prefix = (np.full(lag, np.nan) if previous is None
+              else previous[-lag:, 1] - previous[-lag:, 0])
+    return np.concatenate((prefix, today[:-lag, 1] - today[:-lag, 0]))

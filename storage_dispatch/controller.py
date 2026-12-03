@@ -72,11 +72,13 @@ class Grid:
         )
 
 
-def residual_forecast(day_ahead, h, latest, cal):
+def residual_forecast(day_ahead, h, latest, cal, lag=2):
+    if type(lag) is not int or not 1 <= lag <= 24:
+        raise ValueError("publication lag must be 1 to 24 hours")
     forecast = day_ahead[h:].copy()
     if np.isfinite(latest):
         clipped = np.clip(latest, cal.clip_low, cal.clip_high)
-        forecast += clipped * np.power(cal.rho, np.arange(2, 2 + len(forecast)))
+        forecast += clipped * np.power(cal.rho, np.arange(lag, lag + len(forecast)))
     return forecast
 
 
@@ -91,7 +93,7 @@ class Result:
     exports: float
 
 
-def dispatch(grid, day_ahead, realised, lagged, cal, wear, policy):
+def dispatch(grid, day_ahead, realised, lagged, cal, wear, policy, *, signal_lag=2):
     if (
         policy not in POLICIES
         or len(day_ahead) != 24
@@ -120,7 +122,7 @@ def dispatch(grid, day_ahead, realised, lagged, cal, wear, policy):
                 signal = realised[h]
         else:
             prices = (
-                residual_forecast(day_ahead, h, lagged[h], cal)
+                residual_forecast(day_ahead, h, lagged[h], cal, signal_lag)
                 if policy == "feedback"
                 else day_ahead[h:]
             )

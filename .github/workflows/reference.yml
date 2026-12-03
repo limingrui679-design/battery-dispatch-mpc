@@ -13,3 +13,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r comparisons/requirements.txt
       - run: python -m comparisons.check
+      - name: Measure the settlement value of feedback at four publication lags
+        run: |
+          python -m unittest discover -s tools -p test_publication_lag.py
+          python -m comparisons.publication_lag > "$RUNNER_TEMP/comparison.csv"
+          diff -u comparisons/publication-lag.csv "$RUNNER_TEMP/comparison.csv"

@@ -17,3 +17,11 @@ The dates are taken at a fixed stride from the registered evaluation calendar. T
 Install the reference environment with `python -m pip install -r comparisons/requirements.txt`. From the repository root, run `python -m comparisons.check`. The command recomputes every row of the public comparison.
 
 [Upstream project](https://github.com/scipy/scipy) · [Upstream source snapshot inspected](https://github.com/scipy/scipy/tree/2328d23e1a134e8e9ed52d13977336d5d9aaec9b)
+
+### How late can the price signal arrive?
+
+Rebuild the [published results](publication-lag.csv) from the repository root.
+
+```sh
+python -m comparisons.publication_lag
+```
