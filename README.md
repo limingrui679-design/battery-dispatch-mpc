@@ -8,6 +8,8 @@ At a wear charge of **$5 per MWh of cell-side throughput**, feedback earned **$8
 
 ![Modeled gain from feedback by realized price-error group and battery wear charge](results/forecast-error-and-wear.png)
 
+The registered panel samples eight trading dates in each calendar month. The additional percentile interval resamples dates within month and moves the three NYISO zones together. Reducing the modeled publication lag from two hours to one increased mean simulated net revenue by $0.986 per zone-day. The month-stratified 95% interval runs from −$0.073 to $1.913. The sign remains uncertain under either resampling scheme. [Calendar-stratified settlement intervals](comparisons/publication-lag.csv)
+
 ## What affected the decision
 
 | Wear cost | Fixed threshold | Day-ahead schedule | Hourly feedback | Fully informed upper bound | Feedback gain and 95% interval |
