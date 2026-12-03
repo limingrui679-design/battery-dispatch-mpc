@@ -76,8 +76,8 @@ def calibrate(records):
         ok = np.diff(offsets) == 1
         previous = clipped[:-1][ok]
         target = clipped[1:][ok]
-        denom = previous @ previous
-        rho = float(np.clip((previous @ target) / denom, -0.95, 0.95)) if denom else 0.0
+        denom = np.sum(previous * previous)
+        rho = float(np.clip(np.sum(previous * target) / denom, -0.95, 0.95)) if denom else 0.0
         low, high = np.quantile(xs[:, 1], [0.25, 0.75])
         rms = [
             float(np.sqrt(np.mean((by_day[k][:, 1] - by_day[k][:, 0]) ** 2)))

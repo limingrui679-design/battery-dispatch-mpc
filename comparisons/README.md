@@ -25,3 +25,7 @@ Rebuild the [published results](publication-lag.csv) from the repository root.
 ```sh
 python -m comparisons.publication_lag
 ```
+
+### Calendar-stratified settlement intervals
+
+The registered panel samples eight trading dates in each calendar month. The additional percentile interval resamples dates within month and moves the three NYISO zones together. Reducing the modeled publication lag from two hours to one increased mean simulated net revenue by $0.986 per zone-day. The month-stratified 95% interval runs from −$0.073 to $1.913. The sign remains uncertain under either resampling scheme. [Measured table](publication-lag.csv) · [Reproduction code](publication_lag.py)
