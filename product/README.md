@@ -85,3 +85,13 @@ Save a baseline in the relevant view, change one input and open **Compare**. Eac
 At a $1 change fee and $5/MWh wear charge, revising the plan adds about ten cents per zone-day. Remove February 3 and the advantage turns into a loss.
 
 [Open the comparison](https://battery-dispatch.limingrui2.chatgpt.site/?study=influence) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)
+
+## Can the battery adapt to a higher wear charge?
+
+At $30/MWh wear, retuning added $26.13 per zone-day over repricing the $5 plan. The simpler day-ahead policy still led by $0.05 on average. Hourly feedback lost on two dates and tied on 89.
+
+On 91 new dates in Q2 2025, solve the day-ahead plan and hourly feedback again at each wear charge. Compare with the original $5/MWh actions repriced at the same charge. Use 2023 calibration, two-hour delayed signals and $1 per changed hour. Settle both at the same real-time prices across three NYISO zones.
+
+This is a 1 MWh price-taking simulation with assumed costs. It excludes capital costs, bid acceptance and market impact. The 13 weeks may not represent other seasons.
+
+[Compare the results](https://battery-dispatch.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)

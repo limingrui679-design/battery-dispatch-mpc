@@ -270,7 +270,25 @@ function stress(s, r) {
   };
 }
 const base = { date: "2024-12-24", zone: "LONGIL", wear: 5, fee: 1, choices: [], choice: null };
+// Validate the complete public scenario before restoring a link.
+function canRestore(s, int, object) {
+  if (
+    !days.includes(s.date) ||
+    !zones.includes(s.zone) ||
+    !wears.includes(s.wear) ||
+    !fees.includes(s.fee) ||
+    !Object.hasOwn(labels, s.rule) ||
+    !Array.isArray(s.choices) ||
+    s.choices.length > 24 ||
+    !s.choices.every((x) => x === "aware" || int(x, -40, 40)) ||
+    !(s.choice === null || int(s.choice, -40, 40))
+  )
+    return false;
+  const result = replay(s);
+  return s.choice === null || result.current?.options?.includes(s.choice) === true;
+}
 start({
+  canRestore,
   brand: "Battery Dispatch",
   icon: svg(
     34,

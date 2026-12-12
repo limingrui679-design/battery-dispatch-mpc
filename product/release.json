@@ -13,7 +13,7 @@
     "stress": 0
   },
   "assets": {
-    "app.js": "ccd1e47fff7a3cf2310165de6562116faaf3b962c9704062ba90cfa61573a5d9",
+    "app.js": "c9d1dfea49fd645350bfa5d05adb8f3a00f4d682f2d4b0565ded5651d81c9b5b",
     "battery-license.txt": "ecc0c68f372305cfa115af305abcf10ec7d22affb030355d0290d15296e9deb7",
     "battery-source.json": "ece2dabc179bb81d3b638d90d7b7e3bdd1ebc0ac38daf1bd66c4c8998504f393",
     "battery.js": "63cb81b1d2887db4f46bdde217a9c67026d2d24a9e9cfe6e1fd7b39fe04bedf8",
@@ -21,12 +21,14 @@
     "config.js": "5566e2b1506429db02f39f12c6556b1b74555e39e4e8fb66d31537468b2ddb56",
     "core.css": "e62082a99193aca7d455d7ca390862babf07a26f52741f429ffd48a23b17b0ca",
     "evidence.json": "2ac6316603beb83c272a44c3af76db34f4afcad54672503a6d5f0fec9b416851",
-    "index.html": "28241d952b458417f9a1979d66b1e2ae49276c4e12692bd9c7f9cd2ba6437d3d",
+    "index.html": "45521b6270ad0ad455f162e9dfe2f2c9babd9a9f020d52d8f8df5d196ab2cc46",
     "nyiso-data.js": "72ef455f0ca675e906d8321401fd3b2afc9c13ddbaff50d4df02b08efb2ea40c",
     "og.png": "520d1c9ddd00b1ac4736907fd2d0c191e59a65d6292c0d0f384a6bb2be7610b0",
-    "studio.js": "58028068670f6197f7e1c846e43138476b1e320ad026f5f8fdbaafeff22694b1",
-    "study.css": "1bfdae5df2b5cfe7ca841aba260d8f847e0aab1e14857f7efbc59f738b61918b",
-    "study.js": "3b71423a4200b5218335f18de179fe1214856d536e2a3adca5bbb5e12e1b9003",
+    "replication.js": "e81172877f2c31fc9840a31f799ad294143dff7a00a802f4faea18b40db5f80f",
+    "replication.json": "096ea1ec587e15a3073fa0815ec607cdc073597a0fb97c2169f6b1203b05968e",
+    "studio.js": "d3b2abad267d29e9200af0902908dbed8e22cc308c9f1c93e4d9e496e55ed655",
+    "study.css": "8fdce6c2d95afb5e70a6d9d89b5a36d263882181ea3dc17b8993b3288bdd79c9",
+    "study.js": "111aeb7f295e8ea4c58353399ec8b84f8bc27285d0fce3280cbd7b0c6374433d",
     "style.css": "f5df72c3ba484ed97f4dd602fd7ac0d7fb02139e25013475d1550f6993e2de86"
   }
 }

@@ -311,3 +311,5 @@ if (url().searchParams.has(flag)) {
   if (document.readyState === "complete") show();
   else window.addEventListener("load", () => show(), { once: true });
 }
+
+import "./replication.js";
