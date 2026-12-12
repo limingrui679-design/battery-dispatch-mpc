@@ -1,0 +1,276 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, Arial, sans-serif;
+  color: #212824;
+  background: #f3f3ee;
+  --paper: #fff;
+  --edge: #d6d9cf;
+  --sub: #56635a;
+  --accent: #145a48;
+  --signal: #a7442c;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main,
+header > div {
+  max-width: 1310px;
+  margin: auto;
+  padding-inline: clamp(18px, 5vw, 72px);
+}
+header {
+  border-bottom: 1px solid var(--edge);
+}
+header > div,
+nav,
+.headrow,
+.controls,
+.metrics,
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+header > div {
+  min-height: 68px;
+}
+header strong {
+  letter-spacing: -0.035em;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+nav a,
+.foot a {
+  font-size: 14px;
+}
+h1 {
+  font:
+    500 clamp(42px, 5.5vw, 80px) / 1 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  max-width: 17ch;
+  margin: 12px 0 18px;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+.headrow {
+  align-items: end;
+  margin: 38px 0 25px;
+}
+.eyebrow,
+.unit,
+th {
+  font:
+    600 11px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.eyebrow {
+  color: var(--accent);
+}
+.intro {
+  max-width: 40ch;
+  line-height: 1.55;
+  color: var(--sub);
+  margin: 0 0 5px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.85fr);
+  gap: 20px;
+}
+.plot,
+aside {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 24px;
+}
+.controls {
+  justify-content: start;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  gap: 14px;
+  border-block: 1px solid var(--edge);
+  margin: 20px 0;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+.controls select {
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  padding: 7px 20px 7px 7px;
+  font: inherit;
+  background: var(--paper);
+  color: inherit;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 235px;
+}
+.hint,
+caption,
+.small {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--sub);
+}
+.key {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.key span:before {
+  content: "";
+  width: 12px;
+  height: 4px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+  background: var(--ink);
+}
+.metrics {
+  align-items: start;
+}
+.metrics strong {
+  font:
+    500 clamp(34px, 3vw, 48px) / 1.05 Georgia,
+    serif;
+}
+.metrics p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sub);
+}
+.big {
+  margin-top: 26px;
+}
+.tablewrap {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  text-align: right;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--edge);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+th {
+  color: var(--sub);
+}
+details {
+  border-top: 1px solid var(--edge);
+  padding: 17px 0;
+  margin: 20px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.foot {
+  justify-content: start;
+  flex-wrap: wrap;
+  padding: 20px 0 35px;
+}
+a:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  top: -80px;
+}
+.skip:focus {
+  top: 4px;
+  background: white;
+}
+.pickup {
+  --accent: #244e8c;
+  --signal: #bb451e;
+  background: #f4f5f8;
+}
+.pickup .plot {
+  background: #152a47;
+  color: #f4f6fb;
+  border-color: #152a47;
+}
+.pickup .plot .hint {
+  color: #c9d5e4;
+}
+.battery {
+  background: #f2f1e9;
+}
+.battery .plot {
+  background: #fbfaf5;
+}
+.battery .headrow {
+  border-left: 6px solid #acbe5a;
+  padding-left: 20px;
+}
+@media (max-width: 830px) {
+  .headrow {
+    display: block;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    max-width: 65ch;
+  }
+  .plot,
+  aside {
+    padding: 18px;
+  }
+  .headrow {
+    margin-top: 26px;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  canvas {
+    height: 200px;
+  }
+}
+@media (max-width: 430px) {
+  header > div {
+    gap: 6px;
+  }
+  nav {
+    gap: 12px;
+  }
+  .controls {
+    gap: 10px;
+  }
+  .controls label {
+    font-size: 12px;
+  }
+  .controls select {
+    padding-right: 3px;
+  }
+}

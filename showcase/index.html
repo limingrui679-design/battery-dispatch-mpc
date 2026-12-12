@@ -1,9 +1,106 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Battery Dispatch MPC · Results explorer</title><meta name="description" content="A storage operator commits energy today under uncertain hourly prices. Replay the same New York prices with day-ahead, feedback and perfect-information schedules."><link rel="stylesheet" href="style.css"></head><body>
-<a class="skip" href="#main">Skip to results</a><header><div><span class="brand">Battery Dispatch MPC</span><a class="top" href="https://github.com/limingrui679-design/battery-dispatch-mpc">GitHub repository</a></div></header>
-<main id="main"><section class="hero" aria-labelledby="project"><div><p class="domain">Feedback control</p><h1 id="project">When should a battery change its schedule?</h1><p class="intro">A storage operator commits energy today under uncertain hourly prices. Replay the same New York prices with day-ahead, feedback and perfect-information schedules.</p>
-<dl class="numbers"><div><dt>96</dt><dd>held-out operating dates</dd></div><div><dt>3</dt><dd>NYISO price zones</dd></div></dl></div>
-<figure><a href="figure.webp" aria-label="View full-size figure"><img src="figure.webp" width="1225" height="840" alt="Value of feedback at different wear charges and price-error levels"></a><figcaption>Value of feedback at different wear charges and price-error levels.</figcaption></figure></section>
-<section class="details" aria-labelledby="compare"><div class="controls"><h2 id="compare">Change the wear charge</h2><label class="visually" for="scenario">Change the wear charge</label><select id="scenario"><option value="0">$5 / MWh wear</option><option value="1">$0 / MWh wear</option><option value="2">$15 / MWh wear</option><option value="3">$30 / MWh wear</option></select></div>
-<p class="hint">Figures are per simulated 1 MWh battery-day. The perfect-foresight row sets an upper bound using prices that became known later.</p><span class="visually" aria-live="polite" id="announce"></span><section class="panel" aria-labelledby="case-0"><h3 id="case-0">$5 / MWh wear</h3><div class="tablewrap"><table><caption class="visually">$5 / MWh wear</caption><thead><tr><th scope="col">Schedule</th><th scope="col">Net dollars / day</th><th scope="col">Cell throughput / day</th></tr></thead><tbody><tr><td>Day-ahead</td><td>8.08</td><td>1.31 MWh</td></tr><tr><td>Feedback</td><td>8.98</td><td>1.33 MWh</td></tr><tr><td>Price threshold</td><td>-2.03</td><td>0.74 MWh</td></tr><tr><td>Perfect foresight</td><td>20.11</td><td>1.41 MWh</td></tr></tbody></table></div></section><section class="panel" aria-labelledby="case-1"><h3 id="case-1">$0 / MWh wear</h3><div class="tablewrap"><table><caption class="visually">$0 / MWh wear</caption><thead><tr><th scope="col">Schedule</th><th scope="col">Net dollars / day</th><th scope="col">Cell throughput / day</th></tr></thead><tbody><tr><td>Day-ahead</td><td>16.53</td><td>2.98 MWh</td></tr><tr><td>Feedback</td><td>17.57</td><td>2.87 MWh</td></tr><tr><td>Price threshold</td><td>3.13</td><td>1.18 MWh</td></tr><tr><td>Perfect foresight</td><td>30.71</td><td>3.22 MWh</td></tr></tbody></table></div></section><section class="panel" aria-labelledby="case-2"><h3 id="case-2">$15 / MWh wear</h3><div class="tablewrap"><table><caption class="visually">$15 / MWh wear</caption><thead><tr><th scope="col">Schedule</th><th scope="col">Net dollars / day</th><th scope="col">Cell throughput / day</th></tr></thead><tbody><tr><td>Day-ahead</td><td>4.48</td><td>0.26 MWh</td></tr><tr><td>Feedback</td><td>4.60</td><td>0.27 MWh</td></tr><tr><td>Price threshold</td><td>-4.05</td><td>0.38 MWh</td></tr><tr><td>Perfect foresight</td><td>12.16</td><td>0.44 MWh</td></tr></tbody></table></div></section><section class="panel" aria-labelledby="case-3"><h3 id="case-3">$30 / MWh wear</h3><div class="tablewrap"><table><caption class="visually">$30 / MWh wear</caption><thead><tr><th scope="col">Schedule</th><th scope="col">Net dollars / day</th><th scope="col">Cell throughput / day</th></tr></thead><tbody><tr><td>Day-ahead</td><td>1.96</td><td>0.09 MWh</td></tr><tr><td>Feedback</td><td>1.98</td><td>0.08 MWh</td></tr><tr><td>Price threshold</td><td>-3.00</td><td>0.18 MWh</td></tr><tr><td>Perfect foresight</td><td>7.90</td><td>0.19 MWh</td></tr></tbody></table></div></section></section><nav class="linkbar" aria-label="Evidence and methods"><a href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/PROTOCOL.md">Study design</a><a href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/results/daily.csv">Source table</a><a href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/comparisons/README.md">Reference comparison</a><a href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/comparisons/benchmark.py">Reproduce</a></nav></main><footer>Battery Dispatch MPC · Project evidence and reproducibility</footer><script src="explorer.js" defer></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Battery Dispatch MPC · NYISO · storage dispatch</title>
+    <link rel="stylesheet" href="replay.css" />
+  </head>
+  <body class="battery">
+    <a class="skip" href="#main">Skip to replay</a>
+    <header>
+      <div>
+        <strong>Battery Dispatch MPC</strong>
+        <nav>
+          <a href="benchmark.html">Original benchmark</a
+          ><a href="https://github.com/limingrui679-design/battery-dispatch-mpc"
+            >GitHub ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="headrow">
+        <div>
+          <p class="eyebrow">NYISO · storage dispatch</p>
+          <h1>When should a battery change course?</h1>
+        </div>
+        <p class="intro">
+          Replay the same day under three dispatch plans. Each policy settles at
+          the same real-time prices and pays the selected fee for changing an
+          hourly instruction.
+        </p>
+      </div>
+      <div class="controls">
+        <label>Operating date<select id="date"></select></label
+        ><label>Price zone<select id="zone"></select></label
+        ><label>Fee per changed hour<select id="fee"></select></label>
+      </div>
+      <section class="workspace">
+        <article class="plot">
+          <h2>Stored energy through the day</h2>
+          <p class="hint">
+            State of charge (%) · hours from the start of the operating day
+          </p>
+          <canvas
+            id="plot"
+            aria-label="Stored energy through the day; exact values in the data table below"
+          ></canvas>
+          <p class="key">
+            <span style="--ink: #62599b">Day-ahead</span
+            ><span style="--ink: #ad582c">Hourly feedback</span
+            ><span style="--ink: #16664e">Fee-aware</span>
+          </p>
+          <p class="hint">
+            Each marker is an hourly boundary. Lines connect the 25 computed
+            states.
+          </p>
+        </article>
+        <aside>
+          <h2>Selected zone-day</h2>
+          <p id="selection" class="small"></p>
+          <div class="metrics big">
+            <div>
+              <strong id="valueA"></strong>
+              <p>fee-aware net return</p>
+            </div>
+            <div>
+              <strong id="valueB"></strong>
+              <p>changed hours</p>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Policy</th>
+                  <th>Net USD</th>
+                  <th>Changes</th>
+                </tr>
+              </thead>
+              <tbody id="summary"></tbody>
+            </table>
+          </div>
+          <p class="small" id="comparison" aria-live="polite"></p>
+        </aside>
+      </section>
+      <details>
+        <summary>View all 25 state-of-charge readings</summary>
+        <div class="tablewrap"><table id="full"></table></div>
+      </details>
+      <footer class="foot">
+        <a
+          href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/comparisons/AMENDMENTS.md"
+          >Study design and aggregate results ↗</a
+        ><a
+          href="https://github.com/limingrui679-design/battery-dispatch-mpc/tree/main/comparisons"
+          >Code and data ↗</a
+        >
+      </footer>
+      <noscript
+        ><a href="benchmark.html">Open the static benchmark</a></noscript
+      >
+    </main>
+    <script src="replay.js" defer></script>
+  </body>
+</html>

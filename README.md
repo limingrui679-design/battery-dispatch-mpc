@@ -2,6 +2,10 @@
 
 <p align="center"><a href="https://limingrui679-design.github.io/battery-dispatch-mpc/"><strong>Open the results explorer</strong></a> · <a href="comparisons/README.md">Reference comparison</a> · <a href=".github/workflows/verify.yml">Verification</a></p>
 
+Choose among 268 operating dates, three NYISO zones and four amendment fees to compare hourly schedules and simulated net returns.
+
+![Mean net revenue per zone-day over four amendment fees on 268 follow-up dates.](comparisons/amendment-cost.png)
+
 When a day-ahead electricity price misses the market, should a storage operator change a battery's schedule? This project replays 96 held-out operating dates in three New York price zones. An hourly feedback controller must decide whether the price information available at that moment is worth a change in stored energy. Each policy starts and finishes with 0.5 MWh in the same simulated 1 MWh battery.
 
 At a wear charge of **$5 per MWh of cell-side throughput**, feedback earned **$8.98 per battery-day**, versus **$8.08** for the day-ahead schedule. The paired difference was **+$0.90**, with a date-cluster 95% interval of **−$0.22 to +$2.48**. One December date contributed materially to the mean. At a $30 wear charge, the average gain was about two cents.

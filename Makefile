@@ -1,6 +1,7 @@
 PYTHON ?= python
 .PHONY: verify reproduce sources analyze amendments
 verify:
+	$(PYTHON) -m comparisons.explorer
 	$(PYTHON) -m unittest tools.test_source tools.test_amendments
 	$(PYTHON) -m tools.audit
 reproduce:

@@ -33,3 +33,5 @@ python -m unittest tools.test_amendments
 ```
 
 The [summary](amendment-summary.csv) contains 24 rows covering the two panels, four fees and three policies. The [compressed paths](amendment-zone-days.csv.gz) contain 13,104 zone-day/policy/fee settlements; the 25 integers in each `states` field give start charge and each successive end charge in 0.025 MWh units. The [independent settlement check](check_amendments.py) reads original market observations and prices every move, checks calendar membership, and rebuilds every paired comparison. Separate [controller tests](../tools/test_amendments.py) enumerate short feasible trajectories, perturb unpublished prices and re-solve selected real decisions using a second implementation.
+
+The [hourly schedule explorer](https://limingrui679-design.github.io/battery-dispatch-mpc/) opens on the earliest follow-up Long Island date at the primary fee when all three paths differed and ordinary feedback made more changes than fee-aware dispatch. Select any of the 268 dates for the same comparison.
