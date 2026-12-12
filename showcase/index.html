@@ -11,7 +11,7 @@
     <header>
       <div>
         <strong>Battery Dispatch MPC</strong>
-        <nav><a href="#new-evidence">2025 quarter</a>
+        <nav>
           <a href="benchmark.html">Original benchmark</a
           ><a href="https://github.com/limingrui679-design/battery-dispatch-mpc"
             >GitHub ↗</a
@@ -32,6 +32,10 @@
         </p>
       </div>
 
+<div class="analysis-choices" role="group" aria-label="Choose an analysis">
+  <a href="#new-evidence">Compare returns in the next quarter <span aria-hidden="true">↓</span></a>
+  <a href="#replay-view">Trace an hourly schedule <span aria-hidden="true">↓</span></a>
+</div>
 <section class="evidence-panel" id="new-evidence" aria-labelledby="evidence-title">
 <h2 id="evidence-title">Did the 2024 controller choice transfer to 2025?</h2>
 <p>Compare the choice frozen in December with three fixed controllers on the same observed New York prices. The fee applies to each changed hourly instruction in the simulation.</p>
@@ -40,8 +44,10 @@
 <div id="ev-plot"></div>
 <div class="ev-table" id="ev-comparison"></div>
 <details><summary>Inspect the day with the largest shortfall against keeping the schedule</summary><p id="ev-note"></p><div class="ev-table" id="ev-record"></div></details>
-<div class="ev-links"><a href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/comparisons/market-2025q1/sources.json">Source prices and hashes</a><a href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/comparisons/NEXT_QUARTER.md">Comparison design</a><a href="next-quarter.json">2025 settlements</a><a href="#date">Explore 2024 hourly paths</a></div>
+<div class="ev-links"><a href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/comparisons/market-2025q1/sources.json">Source prices and hashes</a><a href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/comparisons/NEXT_QUARTER.md">Comparison design</a><a href="next-quarter.json">2025 settlements</a><a href="#replay-view">Explore 2024 hourly paths</a></div>
 </section>
+<h2 id="replay-view">Inspect the 2024 schedule hour by hour</h2>
+
 <div class="controls">
         <label>Operating date<select id="date"></select></label
         ><label>Price zone<select id="zone"></select></label

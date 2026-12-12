@@ -117,6 +117,13 @@
         ? r
         : worst,
     );
+    const worstGap = net(adverse, "selected") - adverse.day_ahead;
+    panel.querySelector("summary").textContent = worstGap < 0
+      ? "Inspect the largest shortfall against the day-ahead plan"
+      : "Inspect a day with the smallest advantage over the day-ahead plan";
+    if (rows.every(r => r.frozen === "day_ahead")) {
+      panel.querySelector("summary").textContent = "Inspect a day when the frozen choice kept the schedule";
+    }
     const choice = plans.find((p) => p[0] === adverse.frozen)[1];
     asText(
       "ev-note",
