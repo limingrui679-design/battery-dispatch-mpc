@@ -1,0 +1,179 @@
+{
+  "name": "Battery Dispatch",
+  "key": "battery",
+  "ink": "#225b42",
+  "pale": "#e2f2e5",
+  "bg": "#133e32",
+  "accent": "#caf472",
+  "headline": "Can one day flip the result?",
+  "context": "NYISO prices  /  three zones",
+  "cap": "Simulated gain in USD per zone-day",
+  "nav": "Battery wear",
+  "repo": "https://github.com/limingrui679-design/battery-dispatch-mpc/tree/main/product/validation",
+  "tag": "NYISO · 89 dates × 3 zones",
+  "title": "Does one day pay for the whole policy?",
+  "lead": "At a $1 change fee and $5/MWh wear charge, revising the plan adds about ten cents per zone-day. Remove February 3 and the advantage turns into a loss.",
+  "source": "New York ISO · historical prices · 2024 training and Q1 2025 evaluation",
+  "method": "Select a controller on 2024 dates from the other two zones. Evaluate it in the held-out zone in 2025. Compare fixed dispatch paths hour by hour, charging for revisions and battery wear. The original zone-specific 2023 calibration is retained.",
+  "scope": "Prices are historical. Dispatch and profits are simulated. Changing wear reprices the recorded actions. A controller that replanned under the new cost could make different trades.",
+  "views": [
+    {
+      "id": "influence",
+      "label": "Influence",
+      "axis": "Fee-aware gain over day-ahead",
+      "unit": "USD per zone-day",
+      "note": "Average over three zones. Remove the same calendar date for every zone.",
+      "question": "How concentrated is the advantage?",
+      "read": "The revision policy beats day-ahead on 20 days, ties on 45 and loses on 24. Its single best day changes the sign of the average.",
+      "rows": [
+        [
+          "All dates",
+          0.09878,
+          null,
+          null,
+          "89 test dates"
+        ],
+        [
+          "Without Feb 3",
+          -0.05919,
+          null,
+          null,
+          "88 test dates"
+        ],
+        [
+          "January",
+          0.0117,
+          null,
+          null,
+          "2025 · all three zones"
+        ],
+        [
+          "February",
+          0.56018,
+          null,
+          null,
+          "2025 · all three zones"
+        ],
+        [
+          "March",
+          -0.24187,
+          null,
+          null,
+          "2025 · all three zones"
+        ]
+      ],
+      "goal": 0,
+      "step": 0.01,
+      "precision": 3,
+      "direction": "ge"
+    },
+    {
+      "id": "zones",
+      "label": "Zones",
+      "axis": "Fee-aware gain by zone",
+      "unit": "USD per zone-day",
+      "note": "Same fee, wear charge and 89 dates in every zone. Positive favours revision.",
+      "question": "Does the choice travel?",
+      "read": "Day-ahead was selected on the other two zones in each split. In the test quarter, the fee-aware alternative wins on average in the city and west, while Long Island favours day-ahead.",
+      "rows": [
+        [
+          "Long Island",
+          -0.62199,
+          null,
+          null,
+          "$1 per change · $5/MWh wear"
+        ],
+        [
+          "New York City",
+          0.30001,
+          null,
+          null,
+          "$1 per change · $5/MWh wear"
+        ],
+        [
+          "West",
+          0.61833,
+          null,
+          null,
+          "$1 per change · $5/MWh wear"
+        ]
+      ],
+      "goal": 0,
+      "step": 0.01,
+      "precision": 3,
+      "direction": "ge"
+    },
+    {
+      "id": "wear-charges",
+      "label": "Wear charges",
+      "axis": "Incremental value at a $1 change fee",
+      "unit": "USD per zone-day",
+      "note": "Each row keeps the recorded actions fixed and changes only the wear charge.",
+      "question": "When does the advantage disappear?",
+      "read": "A $15/MWh wear charge reverses the result. A gain over day-ahead can still leave a policy below the value of keeping the battery idle.",
+      "rows": [
+        [
+          "$5/MWh",
+          0.09878,
+          null,
+          null,
+          "Fee-aware net USD 25.68 per zone-day"
+        ],
+        [
+          "$15/MWh",
+          -0.1147,
+          null,
+          null,
+          "Fee-aware net USD 4.22 per zone-day"
+        ],
+        [
+          "$30/MWh",
+          -0.43492,
+          null,
+          null,
+          "Fee-aware net USD -27.96 per zone-day"
+        ]
+      ],
+      "goal": 0,
+      "step": 0.01,
+      "precision": 3,
+      "direction": "ge"
+    },
+    {
+      "id": "transfer",
+      "label": "Transfer",
+      "axis": "Net value of the transferred choice",
+      "unit": "USD per zone-day",
+      "note": "Choice fitted on the other two zones. Idle is worth zero.",
+      "question": "What did the training period miss?",
+      "read": "Higher wear can lead the selection rule to keep the battery idle. Compare that choice with the test-period day-ahead result in the table.",
+      "rows": [
+        [
+          "$5/MWh",
+          25.57738,
+          null,
+          null,
+          "Day-ahead USD 25.58"
+        ],
+        [
+          "$15/MWh",
+          0.0,
+          null,
+          null,
+          "Day-ahead USD 4.34"
+        ],
+        [
+          "$30/MWh",
+          0.0,
+          null,
+          null,
+          "Day-ahead USD -27.52"
+        ]
+      ],
+      "goal": 0,
+      "step": 0.5,
+      "precision": 2,
+      "direction": "ge"
+    }
+  ]
+}

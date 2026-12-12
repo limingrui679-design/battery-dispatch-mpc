@@ -79,3 +79,9 @@ Save a baseline in the relevant view, change one input and open **Compare**. Eac
 - **Would the trade still pay after fees?** At the same hour and location, compare the net value with the fixed schedule. Check charge losses and amendment fees before interpreting a price spread.
 - **Which hours contributed to the difference?** Compare equal settlement horizons. Trace a change in net value to energy purchases, sales, wear or revision fees. Pending hours carry no realised settlement.
 - **When would a revision stop paying?** On one settled day, move the amendment fee and inspect where the fee-aware strategy and fixed plan cross. The prices are historical and both dispatch paths are simulated.
+
+## Does one day pay for the whole policy?
+
+At a $1 change fee and $5/MWh wear charge, revising the plan adds about ten cents per zone-day. Remove February 3 and the advantage turns into a loss.
+
+[Open the comparison](https://battery-dispatch.limingrui2.chatgpt.site/?study=influence) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)

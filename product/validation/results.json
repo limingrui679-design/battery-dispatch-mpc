@@ -1,0 +1,524 @@
+{
+  "training_dates": 364,
+  "test_dates": 89,
+  "test_zone_days": 267,
+  "verified_active_trajectories": 16308,
+  "scenarios": [
+    {
+      "fee": 0.0,
+      "wear": 5,
+      "picks": {
+        "LONGIL": "amendment_aware",
+        "N.Y.C.": "amendment_aware",
+        "WEST": "amendment_aware"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": 25.57738,
+        "amendment_aware": 27.37086,
+        "feedback": 27.37086,
+        "transfer": 27.37086
+      },
+      "negative_zone_days": {
+        "day_ahead": 50,
+        "amendment_aware": 46,
+        "feedback": 46,
+        "transfer": 46
+      },
+      "aware_minus_day_ahead": {
+        "delta": 1.79347,
+        "by_zone": {
+          "LONGIL": 1.75088,
+          "N.Y.C.": 3.10973,
+          "WEST": 0.51981
+        },
+        "by_month": {
+          "2025-01": 2.20446,
+          "2025-02": 1.41827,
+          "2025-03": 1.71897
+        },
+        "wins_ties_losses": [
+          52,
+          0,
+          37
+        ],
+        "best_date": "2025-01-20",
+        "best_delta": 26.24472,
+        "without_best_date": 1.51562
+      }
+    },
+    {
+      "fee": 0.25,
+      "wear": 5,
+      "picks": {
+        "LONGIL": "day_ahead",
+        "N.Y.C.": "amendment_aware",
+        "WEST": "amendment_aware"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": 25.57738,
+        "amendment_aware": 26.63197,
+        "feedback": 25.90925,
+        "transfer": 26.42971
+      },
+      "negative_zone_days": {
+        "day_ahead": 50,
+        "amendment_aware": 51,
+        "feedback": 53,
+        "transfer": 51
+      },
+      "aware_minus_day_ahead": {
+        "delta": 1.05459,
+        "by_zone": {
+          "LONGIL": 0.60678,
+          "N.Y.C.": 2.13093,
+          "WEST": 0.42606
+        },
+        "by_month": {
+          "2025-01": 1.33452,
+          "2025-02": 0.86502,
+          "2025-03": 0.94226
+        },
+        "wins_ties_losses": [
+          44,
+          7,
+          38
+        ],
+        "best_date": "2025-01-20",
+        "best_delta": 21.50911,
+        "without_best_date": 0.82215
+      }
+    },
+    {
+      "fee": 1.0,
+      "wear": 5,
+      "picks": {
+        "LONGIL": "day_ahead",
+        "N.Y.C.": "day_ahead",
+        "WEST": "day_ahead"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": 25.57738,
+        "amendment_aware": 25.67617,
+        "feedback": 21.52441,
+        "transfer": 25.57738
+      },
+      "negative_zone_days": {
+        "day_ahead": 50,
+        "amendment_aware": 48,
+        "feedback": 65,
+        "transfer": 50
+      },
+      "aware_minus_day_ahead": {
+        "delta": 0.09878,
+        "by_zone": {
+          "LONGIL": -0.62199,
+          "N.Y.C.": 0.30001,
+          "WEST": 0.61833
+        },
+        "by_month": {
+          "2025-01": 0.0117,
+          "2025-02": 0.56018,
+          "2025-03": -0.24187
+        },
+        "wins_ties_losses": [
+          20,
+          45,
+          24
+        ],
+        "best_date": "2025-02-03",
+        "best_delta": 14.00022,
+        "without_best_date": -0.05919
+      }
+    },
+    {
+      "fee": 2.0,
+      "wear": 5,
+      "picks": {
+        "LONGIL": "amendment_aware",
+        "N.Y.C.": "day_ahead",
+        "WEST": "day_ahead"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": 25.57738,
+        "amendment_aware": 25.52864,
+        "feedback": 15.67797,
+        "transfer": 25.48359
+      },
+      "negative_zone_days": {
+        "day_ahead": 50,
+        "amendment_aware": 51,
+        "feedback": 96,
+        "transfer": 51
+      },
+      "aware_minus_day_ahead": {
+        "delta": -0.04874,
+        "by_zone": {
+          "LONGIL": -0.28139,
+          "N.Y.C.": 0.13516,
+          "WEST": 0.0
+        },
+        "by_month": {
+          "2025-01": -0.24862,
+          "2025-02": 0.36103,
+          "2025-03": -0.22465
+        },
+        "wins_ties_losses": [
+          5,
+          79,
+          5
+        ],
+        "best_date": "2025-02-03",
+        "best_delta": 4.25916,
+        "without_best_date": -0.0977
+      }
+    },
+    {
+      "fee": 0.0,
+      "wear": 15,
+      "picks": {
+        "LONGIL": "idle",
+        "N.Y.C.": "idle",
+        "WEST": "idle"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": 4.33768,
+        "amendment_aware": 5.60119,
+        "feedback": 5.60119,
+        "transfer": 0.0
+      },
+      "negative_zone_days": {
+        "day_ahead": 145,
+        "amendment_aware": 140,
+        "feedback": 140,
+        "transfer": 0
+      },
+      "aware_minus_day_ahead": {
+        "delta": 1.26351,
+        "by_zone": {
+          "LONGIL": 1.82953,
+          "N.Y.C.": 2.89625,
+          "WEST": -0.93525
+        },
+        "by_month": {
+          "2025-01": 1.59156,
+          "2025-02": 1.20993,
+          "2025-03": 0.97452
+        },
+        "wins_ties_losses": [
+          46,
+          0,
+          43
+        ],
+        "best_date": "2025-01-20",
+        "best_delta": 31.41139,
+        "without_best_date": 0.92092
+      }
+    },
+    {
+      "fee": 0.25,
+      "wear": 15,
+      "picks": {
+        "LONGIL": "idle",
+        "N.Y.C.": "idle",
+        "WEST": "idle"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": 4.33768,
+        "amendment_aware": 4.99901,
+        "feedback": 4.13958,
+        "transfer": 0.0
+      },
+      "negative_zone_days": {
+        "day_ahead": 145,
+        "amendment_aware": 144,
+        "feedback": 150,
+        "transfer": 0
+      },
+      "aware_minus_day_ahead": {
+        "delta": 0.66133,
+        "by_zone": {
+          "LONGIL": 0.84273,
+          "N.Y.C.": 1.82194,
+          "WEST": -0.68069
+        },
+        "by_month": {
+          "2025-01": 0.94204,
+          "2025-02": 0.88883,
+          "2025-03": 0.15892
+        },
+        "wins_ties_losses": [
+          40,
+          7,
+          42
+        ],
+        "best_date": "2025-01-20",
+        "best_delta": 26.17578,
+        "without_best_date": 0.37139
+      }
+    },
+    {
+      "fee": 1.0,
+      "wear": 15,
+      "picks": {
+        "LONGIL": "idle",
+        "N.Y.C.": "idle",
+        "WEST": "idle"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": 4.33768,
+        "amendment_aware": 4.22298,
+        "feedback": -0.24525,
+        "transfer": 0.0
+      },
+      "negative_zone_days": {
+        "day_ahead": 145,
+        "amendment_aware": 145,
+        "feedback": 170,
+        "transfer": 0
+      },
+      "aware_minus_day_ahead": {
+        "delta": -0.1147,
+        "by_zone": {
+          "LONGIL": -0.68941,
+          "N.Y.C.": -0.07077,
+          "WEST": 0.41608
+        },
+        "by_month": {
+          "2025-01": -0.12808,
+          "2025-02": 0.47685,
+          "2025-03": -0.65298
+        },
+        "wins_ties_losses": [
+          20,
+          45,
+          24
+        ],
+        "best_date": "2025-02-03",
+        "best_delta": 15.16688,
+        "without_best_date": -0.28835
+      }
+    },
+    {
+      "fee": 2.0,
+      "wear": 15,
+      "picks": {
+        "LONGIL": "idle",
+        "N.Y.C.": "idle",
+        "WEST": "idle"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": 4.33768,
+        "amendment_aware": 4.27771,
+        "feedback": -6.09169,
+        "transfer": 0.0
+      },
+      "negative_zone_days": {
+        "day_ahead": 145,
+        "amendment_aware": 145,
+        "feedback": 183,
+        "transfer": 0
+      },
+      "aware_minus_day_ahead": {
+        "delta": -0.05998,
+        "by_zone": {
+          "LONGIL": -0.26453,
+          "N.Y.C.": 0.0846,
+          "WEST": 0.0
+        },
+        "by_month": {
+          "2025-01": -0.22174,
+          "2025-02": 0.30746,
+          "2025-03": -0.23576
+        },
+        "wins_ties_losses": [
+          5,
+          79,
+          5
+        ],
+        "best_date": "2025-02-03",
+        "best_delta": 5.75916,
+        "without_best_date": -0.1261
+      }
+    },
+    {
+      "fee": 0.0,
+      "wear": 30,
+      "picks": {
+        "LONGIL": "idle",
+        "N.Y.C.": "idle",
+        "WEST": "idle"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": -27.52187,
+        "amendment_aware": -27.0533,
+        "feedback": -27.0533,
+        "transfer": 0.0
+      },
+      "negative_zone_days": {
+        "day_ahead": 224,
+        "amendment_aware": 223,
+        "feedback": 223,
+        "transfer": 0
+      },
+      "aware_minus_day_ahead": {
+        "delta": 0.46856,
+        "by_zone": {
+          "LONGIL": 1.9475,
+          "N.Y.C.": 2.57602,
+          "WEST": -3.11783
+        },
+        "by_month": {
+          "2025-01": 0.67221,
+          "2025-02": 0.89743,
+          "2025-03": -0.14214
+        },
+        "wins_ties_losses": [
+          40,
+          0,
+          49
+        ],
+        "best_date": "2025-01-20",
+        "best_delta": 39.16139,
+        "without_best_date": 0.02887
+      }
+    },
+    {
+      "fee": 0.25,
+      "wear": 30,
+      "picks": {
+        "LONGIL": "idle",
+        "N.Y.C.": "idle",
+        "WEST": "idle"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": -27.52187,
+        "amendment_aware": -27.45042,
+        "feedback": -28.51491,
+        "transfer": 0.0
+      },
+      "negative_zone_days": {
+        "day_ahead": 224,
+        "amendment_aware": 222,
+        "feedback": 224,
+        "transfer": 0
+      },
+      "aware_minus_day_ahead": {
+        "delta": 0.07144,
+        "by_zone": {
+          "LONGIL": 1.19667,
+          "N.Y.C.": 1.35846,
+          "WEST": -2.3408
+        },
+        "by_month": {
+          "2025-01": 0.35333,
+          "2025-02": 0.92455,
+          "2025-03": -1.01608
+        },
+        "wins_ties_losses": [
+          36,
+          7,
+          46
+        ],
+        "best_date": "2025-01-20",
+        "best_delta": 33.17578,
+        "without_best_date": -0.30474
+      }
+    },
+    {
+      "fee": 1.0,
+      "wear": 30,
+      "picks": {
+        "LONGIL": "idle",
+        "N.Y.C.": "idle",
+        "WEST": "idle"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": -27.52187,
+        "amendment_aware": -27.95679,
+        "feedback": -32.89974,
+        "transfer": 0.0
+      },
+      "negative_zone_days": {
+        "day_ahead": 224,
+        "amendment_aware": 224,
+        "feedback": 230,
+        "transfer": 0
+      },
+      "aware_minus_day_ahead": {
+        "delta": -0.43492,
+        "by_zone": {
+          "LONGIL": -0.79053,
+          "N.Y.C.": -0.62695,
+          "WEST": 0.11271
+        },
+        "by_month": {
+          "2025-01": -0.33776,
+          "2025-02": 0.35185,
+          "2025-03": -1.26965
+        },
+        "wins_ties_losses": [
+          18,
+          45,
+          26
+        ],
+        "best_date": "2025-02-03",
+        "best_delta": 16.91688,
+        "without_best_date": -0.6321
+      }
+    },
+    {
+      "fee": 2.0,
+      "wear": 30,
+      "picks": {
+        "LONGIL": "idle",
+        "N.Y.C.": "idle",
+        "WEST": "idle"
+      },
+      "net": {
+        "idle": 0.0,
+        "day_ahead": -27.52187,
+        "amendment_aware": -27.5987,
+        "feedback": -38.74619,
+        "transfer": 0.0
+      },
+      "negative_zone_days": {
+        "day_ahead": 224,
+        "amendment_aware": 224,
+        "feedback": 239,
+        "transfer": 0
+      },
+      "aware_minus_day_ahead": {
+        "delta": -0.07683,
+        "by_zone": {
+          "LONGIL": -0.23925,
+          "N.Y.C.": 0.00876,
+          "WEST": 0.0
+        },
+        "by_month": {
+          "2025-01": -0.18142,
+          "2025-02": 0.2271,
+          "2025-03": -0.25243
+        },
+        "wins_ties_losses": [
+          5,
+          79,
+          5
+        ],
+        "best_date": "2025-02-03",
+        "best_delta": 8.00916,
+        "without_best_date": -0.16872
+      }
+    }
+  ]
+}
