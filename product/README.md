@@ -71,3 +71,11 @@ The full release is already in [public/](public/). To regenerate research data, 
 Use Python 3.11+ and NumPy 2.1.3. Run `python3 -B build.py` to pack day-ahead and real-time prices with the lagged opening observations.
 
 Review any regenerated data and reference changes before running `npm run record`. Rerun both local checks before publishing the contents of `public/`. The checksum file identifies the release under test. Updating it does not publish a site.
+
+## How to compare runs
+
+Save a baseline in the relevant view, change one input and open **Compare**. Each saved column shows current minus saved for eligible measurements. Percentages use percentage points. A change in the comparison scope suppresses the arithmetic while retaining both observations. The exported JSON includes the reading guide, the relevant input changes and the signed differences.
+
+- **Would the trade still pay after fees?** At the same hour and location, compare the net value with the fixed schedule. Check charge losses and amendment fees before interpreting a price spread.
+- **Which hours contributed to the difference?** Compare equal settlement horizons. Trace a change in net value to energy purchases, sales, wear or revision fees. Pending hours carry no realised settlement.
+- **When would a revision stop paying?** On one settled day, move the amendment fee and inspect where the fee-aware strategy and fixed plan cross. The prices are historical and both dispatch paths are simulated.

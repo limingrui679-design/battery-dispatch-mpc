@@ -17,11 +17,12 @@
     "battery-license.txt": "ecc0c68f372305cfa115af305abcf10ec7d22affb030355d0290d15296e9deb7",
     "battery-source.json": "ece2dabc179bb81d3b638d90d7b7e3bdd1ebc0ac38daf1bd66c4c8998504f393",
     "battery.js": "63cb81b1d2887db4f46bdde217a9c67026d2d24a9e9cfe6e1fd7b39fe04bedf8",
+    "comparison.js": "11db56b4b817d154dc13c56b72b7ee2b1a51e741aef93b9e78264e8c9672b20a",
     "config.js": "5566e2b1506429db02f39f12c6556b1b74555e39e4e8fb66d31537468b2ddb56",
-    "core.css": "828c333e2d488e6dc002e2f7f62d603e36646b8ff7a7b774b892c723f8307bda",
+    "core.css": "e62082a99193aca7d455d7ca390862babf07a26f52741f429ffd48a23b17b0ca",
     "index.html": "dc8c943a9fc1d3cef093aee9c0f760f069e7e07faca297a1ce5f632b28232929",
     "nyiso-data.js": "72ef455f0ca675e906d8321401fd3b2afc9c13ddbaff50d4df02b08efb2ea40c",
-    "studio.js": "215c905eac80c985f674fdce78776cb5224d0b8bacee5c7ba13a276ede365f2c",
+    "studio.js": "a78db0d45a11decc0918e5f4dbe16c453957779912d39b74148e7975aa781928",
     "style.css": "f5df72c3ba484ed97f4dd602fd7ac0d7fb02139e25013475d1550f6993e2de86"
   }
 }
