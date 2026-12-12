@@ -19,9 +19,9 @@ def close(a, b, tol=1e-6):
         raise ValueError(f"cash flow or comparison mismatch: {a} != {b}")
 
 
-def read_market():
+def read_market(path=ROOT / "data/hours.csv.gz"):
     market = defaultdict(dict)
-    with gzip.open(ROOT / "data/hours.csv.gz", "rt") as stream:
+    with gzip.open(path, "rt") as stream:
         for r in csv.DictReader(stream):
             market[(r["day"], r["zone"])][int(r["hour"])] = (
                 int(r["day_ahead_cents_per_mwh"]),
@@ -54,10 +54,10 @@ def partition(market):
     }
 
 
-def resettle(market, panels):
+def resettle(market, panels, path=ROOT / "comparisons/amendment-zone-days.csv.gz"):
     results = {}
     previous = {}
-    with gzip.open(ROOT / "comparisons/amendment-zone-days.csv.gz", "rt") as stream:
+    with gzip.open(path, "rt") as stream:
         for row in csv.DictReader(stream):
             day, zone, policy = row["date"], row["zone"], row["policy"]
             fee = float(row["fee"])

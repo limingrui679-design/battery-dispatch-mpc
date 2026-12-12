@@ -1,0 +1,38 @@
+{
+  "20250101damlbmp_zone_csv.zip": {
+    "bytes": 132068,
+    "monthly_files": 31,
+    "sha256": "dd0de661a2eb63ee43c9e9ffa9cb4e73409e345b5751b5e5eb39e1f15897a1ca",
+    "url": "https://mis.nyiso.com/public/csv/damlbmp/20250101damlbmp_zone_csv.zip"
+  },
+  "20250101rtlbmp_zone_csv.zip": {
+    "bytes": 136117,
+    "monthly_files": 31,
+    "sha256": "a0c492ea405efbb618449db09561e8826b7ebf5acbc58d3437607888a1fdb2a8",
+    "url": "https://mis.nyiso.com/public/csv/rtlbmp/20250101rtlbmp_zone_csv.zip"
+  },
+  "20250201damlbmp_zone_csv.zip": {
+    "bytes": 114140,
+    "monthly_files": 28,
+    "sha256": "52e0e2e4e69cbe6128886406cc0c4413f0c573453d0ad3afaa13e71ab493131a",
+    "url": "https://mis.nyiso.com/public/csv/damlbmp/20250201damlbmp_zone_csv.zip"
+  },
+  "20250201rtlbmp_zone_csv.zip": {
+    "bytes": 116878,
+    "monthly_files": 28,
+    "sha256": "a6415364271e5da90f812a857c71cf58df3b4fb535f04e790fcf0444cd5dcd08",
+    "url": "https://mis.nyiso.com/public/csv/rtlbmp/20250201rtlbmp_zone_csv.zip"
+  },
+  "20250301damlbmp_zone_csv.zip": {
+    "bytes": 113173,
+    "monthly_files": 31,
+    "sha256": "b9a2c9e74f2916c16919ba3b2d880667c02b017b085b5813dbdeb1c556222044",
+    "url": "https://mis.nyiso.com/public/csv/damlbmp/20250301damlbmp_zone_csv.zip"
+  },
+  "20250301rtlbmp_zone_csv.zip": {
+    "bytes": 119067,
+    "monthly_files": 31,
+    "sha256": "b8210104ff7bd643453c3761fb2ea612c622aeada309fda7212d38173c529af3",
+    "url": "https://mis.nyiso.com/public/csv/rtlbmp/20250301rtlbmp_zone_csv.zip"
+  }
+}

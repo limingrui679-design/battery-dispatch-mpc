@@ -18,6 +18,12 @@ With an illustrative **$1 charge per amended hour**, ordinary feedback earned **
 | How much a schedule change costs at each fee | [Zone-day settlements and paired intervals](comparisons/AMENDMENTS.md) |
 | Whether an independent optimiser agrees | [Reference comparison](comparisons/README.md) |
 
+## The following operating quarter
+
+Six published NYISO archives supply 6,408 matched zone-hours across 89 complete dates. At $1 per changed hourly instruction, the 2024 winner in each zone was the unchanged day-ahead plan. In 2025 Q1, the frozen choice and fixed day-ahead plan both returned $25.58 per zone-day; fixed fee-aware feedback returned $25.68 and ordinary feedback $21.52. At zero amendment fee, the frozen choice earned $27.37 against $25.58 for day-ahead. These are modeled settlement results. The March clock change removed one 23-hour date.
+
+[Explore the quarter by market, month and fee](https://limingrui679-design.github.io/battery-dispatch-mpc/#new-evidence) · [Protocol and calculations](comparisons/NEXT_QUARTER.md)
+
 ## Run one operating day
 
 ```sh

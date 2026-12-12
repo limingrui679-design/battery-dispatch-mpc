@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Battery Dispatch MPC · NYISO · storage dispatch</title>
     <link rel="stylesheet" href="replay.css" />
-  </head>
+  <link rel="stylesheet" href="evidence.css"><script src="evidence.js" defer></script></head>
   <body class="battery">
     <a class="skip" href="#main">Skip to replay</a>
     <header>
       <div>
         <strong>Battery Dispatch MPC</strong>
-        <nav>
+        <nav><a href="#new-evidence">2025 quarter</a>
           <a href="benchmark.html">Original benchmark</a
           ><a href="https://github.com/limingrui679-design/battery-dispatch-mpc"
             >GitHub ↗</a
@@ -31,7 +31,18 @@
           hourly instruction.
         </p>
       </div>
-      <div class="controls">
+
+<section class="evidence-panel" id="new-evidence" aria-labelledby="evidence-title">
+<h2 id="evidence-title">Did the 2024 controller choice transfer to 2025?</h2>
+<p>Compare the choice frozen in December with three fixed controllers on the same observed New York prices. The fee applies to each changed hourly instruction in the simulation.</p>
+<div class="ev-controls"><label>Fee per change ($)<select id="qfee"></select></label><label>Market zone<select id="qzone"></select></label><label>Test month<select id="qmonth"></select></label></div>
+<p class="ev-lead" id="ev-result" aria-live="polite">Loading the recorded comparison…</p>
+<div id="ev-plot"></div>
+<div class="ev-table" id="ev-comparison"></div>
+<details><summary>Inspect the day with the largest shortfall against keeping the schedule</summary><p id="ev-note"></p><div class="ev-table" id="ev-record"></div></details>
+<div class="ev-links"><a href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/comparisons/market-2025q1/sources.json">Source prices and hashes</a><a href="https://github.com/limingrui679-design/battery-dispatch-mpc/blob/main/comparisons/NEXT_QUARTER.md">Comparison design</a><a href="next-quarter.json">2025 settlements</a><a href="#date">Explore 2024 hourly paths</a></div>
+</section>
+<div class="controls">
         <label>Operating date<select id="date"></select></label
         ><label>Price zone<select id="zone"></select></label
         ><label>Fee per changed hour<select id="fee"></select></label>

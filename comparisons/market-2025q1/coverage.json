@@ -1,0 +1,28 @@
+{
+  "complete_dates": 89,
+  "excluded_days": [
+    {
+      "day": "2025-03-09",
+      "source_row_counts": {
+        "LONGIL/da": 23,
+        "LONGIL/rt": 23,
+        "N.Y.C./da": 23,
+        "N.Y.C./rt": 23,
+        "WEST/da": 23,
+        "WEST/rt": 23
+      }
+    }
+  ],
+  "matched_zone_hours": 6408,
+  "raw_source_rows_for_three_zones": {
+    "da": 6477,
+    "rt": 6477
+  },
+  "source_dates": 90,
+  "uncompressed_sha256": "ca0ab0e823a9e40650089e882b135fbd4ca4bee1f7c5ce1b1ab08685a42717cf",
+  "zones": [
+    "WEST",
+    "N.Y.C.",
+    "LONGIL"
+  ]
+}
