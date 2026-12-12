@@ -39,3 +39,5 @@ The [hourly schedule explorer](https://limingrui679-design.github.io/battery-dis
 ## Choosing tomorrow's controller
 
 For every follow-up day, choose the controller with the highest cumulative net return in the same zone and fee on strictly earlier dates of the original 96-day panel. Require seven earlier dates, use day-ahead otherwise, and break ties in favour of day-ahead, then fee-aware. Compare follow-up net dollars per zone-day with keeping the day-ahead schedule and ordinary feedback. Sweep all four previously fixed fees without tuning the seven-date threshold. This evaluates the choice that could have been made before seeing the day, with historical simulations for all three alternatives.
+
+At the $1 fee, this rule kept the original schedule on 580 of 804 zone-days and selected fee-aware dispatch on 224. Its mean return was $12.63 per zone-day, against $12.64 if every schedule was kept, $12.32 under fixed fee-aware feedback and $8.96 under ordinary feedback. Historical controller selection recovered most of the gap to the simpler fixed schedule. [Chronological decisions at all four fees](prior-controller.csv) · [Selection rule](prior_days.py)
