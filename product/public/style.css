@@ -1,0 +1,150 @@
+:root {
+  --accent: #155444;
+  --ink: #11382f;
+  --pale: #e0f3db;
+  --bg: #f1f6ef;
+  --line: #cfdcd4;
+  --muted: #50685e;
+  --max: 1220px;
+  --radius: 16px;
+  --shadow: 0 6px 14px #42604905;
+}
+.intro h1 {
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+}
+.intro p {
+  max-width: 80ch;
+}
+.deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(390px, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+  margin: 1.2rem 0;
+}
+.tools {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+  margin-bottom: 1.1rem;
+}
+.tools label {
+  flex: 1;
+}
+.tools .seg button {
+  min-width: 55px;
+}
+.gauge {
+  background: #113a32;
+  color: #faffef;
+  border-radius: var(--radius);
+  padding: 1.2rem 1.5rem;
+}
+.gauge .eyebrow {
+  color: #c2eb8b;
+}
+.cells {
+  display: flex;
+  gap: 3px;
+  margin: 0.65rem 0 1rem;
+}
+.cells i {
+  height: 34px;
+  flex: 1;
+  background: #34574f;
+  border-radius: 2px;
+}
+.cells i.lit {
+  background: #c7f692;
+}
+.charge {
+  font-size: 2.7rem;
+  font-weight: 580;
+  letter-spacing: -0.04em;
+}
+.charge span {
+  font-weight: 460;
+  font-size: 1.2rem;
+}
+.legend span:before {
+  content: "";
+  display: inline-block;
+  background: #155444;
+  width: 14px;
+  border-radius: 5px;
+  height: 5px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.legend span:first-child:before {
+  background: #635dc4;
+}
+.legend span:nth-child(3):before {
+  background: #c35417;
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+}
+.modes button {
+  padding: 0.6rem 0.3rem;
+}
+.modes small {
+  display: block;
+  font-size: 0.83rem;
+  margin-top: 0.3rem;
+}
+.modes [aria-pressed="true"] {
+  background: var(--pale);
+  border-color: #155444;
+}
+.stack h2 {
+  margin-bottom: 0;
+}
+.examples {
+  margin-top: 1.5rem;
+}
+.deck .stats {
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.deck .stats > div {
+  border: 1px solid var(--line);
+  padding: 1rem;
+  border-radius: 1rem;
+  background: #fbfff8;
+}
+@media (max-width: 950px) {
+  .deck {
+    grid-template-columns: 1fr;
+  }
+  .tools .label {
+    width: auto;
+  }
+  .tools .seg button {
+    min-width: 0;
+  }
+  .deck aside {
+    order: -1;
+  }
+  .tools {
+    gap: 0.6rem;
+  }
+  .tools label {
+    min-width: 128px;
+  }
+  .modes {
+    gap: 0.25rem;
+  }
+  .modes button {
+    font-size: 0.88rem;
+  }
+  .deck .stats > div {
+    padding: 0.65rem;
+  }
+}

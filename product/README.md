@@ -1,0 +1,73 @@
+# Battery Dispatch MPC · Interactive edition
+
+[Dispatch](https://battery-dispatch.limingrui2.chatgpt.site/#desk)  ·  [Ledger](https://battery-dispatch.limingrui2.chatgpt.site/#ledger)  ·  [Fees & risk](https://battery-dispatch.limingrui2.chatgpt.site/#stress)
+
+Change the next hour of a storage schedule. Compare the settlement after amendment fees and wear.
+
+[![Dispatch · desktop screenshot](screens/desktop.png)](https://battery-dispatch.limingrui2.chatgpt.site/#desk)
+
+## Try it
+
+Finish the default LONGIL day on 24 December 2024. The fixed schedule settles at −$17.05, ordinary replanning at $54.22 and fee-aware replanning at $48.23. Try 5 December in Fees & risk and check whether the ordering survives.
+
+The operator sees only the information available at each step. Historical NYISO prices drive hypothetical battery schedules. The fee and wear assumptions determine the simulated net amounts.
+
+<details>
+<summary>Mobile view</summary>
+
+<a href="https://battery-dispatch.limingrui2.chatgpt.site/#desk"><img src="screens/mobile.png" alt="Dispatch on a phone" width="315"></a>
+
+</details>
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A["NYISO day-ahead and real-time prices"] --> B["Choose a feasible storage action"]
+  B --> C["Settle revealed prices and charge fees"]
+  C --> D["Compare hourly net cash flows"]
+  D --> E["Save locally, compare runs or export JSON"]
+```
+
+| Component | Responsibility |
+| --- | --- |
+| [Release manifest](release.json) | Maps each experiment to its research revision and records SHA-256 for every publicly served file. |
+| [Engine](public/battery.js) | Runs the calculations used in the experiment. |
+| [Screen logic](public/app.js) | Maps input and scenario selections to the results shown on screen. |
+| [Browser controls](public/studio.js) | Handles navigation, reset, local run history, comparisons, source links and export. |
+| [Interaction tests](exercise.cjs) | Exercises this product’s controls and checks exported values. |
+
+Open the [entry view](https://battery-dispatch.limingrui2.chatgpt.site/#desk) and change one setting. Use **Save** to keep a run in this browser, then **Compare** to inspect a second configuration. **Export report** downloads settings, results and research revisions. The header’s **GitHub** link follows the active experiment.
+
+## Verification
+
+Compare 16,308 simulated trajectories over 391,392 hours with archived settlements for 1,359 zone-days. Another 144 checks exercise manual actions and changes to future prices.
+
+[Algorithm checks](test.mjs) · [Technical notes](METHODS.md) · [Browser checks](browser.cjs) · [GitHub Actions](https://github.com/limingrui679-design/battery-dispatch-mpc/actions/workflows/product.yml)
+
+From the repository root, start the app with the Python standard library. Serve the public directory only.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory product/public
+```
+
+Open [the local experiment](http://127.0.0.1:8080/#desk). The static site runs without an application server. For verification use Node.js 22 or later and Chrome in a separate terminal.
+
+```sh
+cd product
+npm test
+npm ci --ignore-scripts --no-audit --no-fund
+npm run test:browser
+```
+
+`npm test` works offline with the checked-in references. Browser tests launch a temporary loopback server, check five widths from 320 to 1,440 pixels and open each tab in a fresh 414-pixel context. They exercise exports, saved runs and repository links. The [workflow](../.github/workflows/product.yml) runs on pull requests and pushes to `main`. Run `npm run verify:live` after deployment to repeat the browser checks and compare every published file with this snapshot.
+
+## Rebuild the research inputs
+
+The full release is already in [public/](public/). To regenerate research data, run `python3 restore.py` from this directory in a clean working copy. It checks out the revisions below into the ignored `.inputs/` directory, using the local Git object store when possible. Additional repositories or missing revisions require access to GitHub.
+
+- [battery-dispatch-mpc at `8db4534c`](https://github.com/limingrui679-design/battery-dispatch-mpc/tree/8db4534ca0dc1189a2905c216c021bf6fec75366)
+
+Use Python 3.11+ and NumPy 2.1.3. Run `python3 -B build.py` to pack day-ahead and real-time prices with the lagged opening observations.
+
+Review any regenerated data and reference changes before running `npm run record`. Rerun both local checks before publishing the contents of `public/`. The checksum file identifies the release under test. Updating it does not publish a site.

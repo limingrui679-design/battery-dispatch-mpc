@@ -1,5 +1,18 @@
 # Battery Dispatch MPC
 
+**[Live Demo · Dispatch](https://battery-dispatch.limingrui2.chatgpt.site/#desk)**  ·  [Source](product/public/)  ·  [Architecture & walkthrough](product/README.md)  ·  [Test runs](https://github.com/limingrui679-design/battery-dispatch-mpc/actions/workflows/product.yml)
+
+Change the next hour of a storage schedule. Compare the settlement after amendment fees and wear.
+
+<details>
+<summary>Preview on desktop and mobile</summary>
+
+[![Battery Dispatch MPC · Dispatch on desktop](product/screens/desktop.png)](https://battery-dispatch.limingrui2.chatgpt.site/#desk)
+
+[Mobile view](product/screens/mobile.png) · [Reproduce these results](product/README.md#verification)
+
+</details>
+
 Should a storage operator change tomorrow’s nominated schedule when new prices arrive? Replay a 1 MWh battery at three New York price zones with common power, efficiency, wear and terminal-charge assumptions.
 
 [**Explore 268 operating days and their hourly charge paths →**](https://limingrui679-design.github.io/battery-dispatch-mpc/) · [Decision rule](comparisons/AMENDMENTS.md) · [Market data](data/)

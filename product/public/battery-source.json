@@ -1,0 +1,20 @@
+{
+  "commit": "8db4534ca0dc1189a2905c216c021bf6fec75366",
+  "sha256": {
+    "data": "cb15f5c58981573f3ac4022f6be9710097e996b95fe6ecba5069ff28558df572",
+    "comparisons/market-2025q1": "ca0ab0e823a9e40650089e882b135fbd4ca4bee1f7c5ce1b1ab08685a42717cf"
+  },
+  "zoneHours": 32616,
+  "repository": "https://github.com/limingrui679-design/battery-dispatch-mpc/tree/8db4534ca0dc1189a2905c216c021bf6fec75366",
+  "dayAhead": "https://mis.nyiso.com/public/P-2Alist.htm",
+  "realTime": "https://mis.nyiso.com/public/P-4Alist.htm",
+  "calibrationYear": 2023,
+  "lag": 2,
+  "capacity": 1,
+  "step": 0.025,
+  "initial": 0.5,
+  "terminal": 0.5,
+  "efficiency": 0.95,
+  "gridPower": 0.25,
+  "note": "Historical NYISO prices. Hypothetical hourly amendment fees, wear and single-price real-time settlement. No tariff or trading claim."
+}
