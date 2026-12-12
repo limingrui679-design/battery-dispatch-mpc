@@ -188,32 +188,36 @@ function ledger(s, r) {
        )
      : "<p>Commit an hour to start the ledger, or replay the complete day using the fee-aware controller.</p>"
  }
- ${table(
-   [
-     "Hour",
-     "Action",
-     "Grid kWh",
-     "Loss kWh",
-     "Day ahead",
-     "Real time",
-     "Gross",
-     "Wear",
-     "Fee",
-     "Net",
-   ],
-   p.rows.map((x) => [
-     hh(x.hour),
-     move(x.move),
-     delta(x.flow * 1000, 1),
-     f(x.loss * 1000, 1),
-     money(x.da),
-     money(x.rt),
-     money(x.gross),
-     money(x.wearCost),
-     money(x.feeCost),
-     money(x.net),
-   ]),
- )}
+ ${
+   !p.rows.length
+     ? ""
+     : table(
+         [
+           "Hour",
+           "Action",
+           "Grid kWh",
+           "Loss kWh",
+           "Day ahead",
+           "Real time",
+           "Gross",
+           "Wear",
+           "Fee",
+           "Net",
+         ],
+         p.rows.map((x) => [
+           hh(x.hour),
+           move(x.move),
+           delta(x.flow * 1000, 1),
+           f(x.loss * 1000, 1),
+           money(x.da),
+           money(x.rt),
+           money(x.gross),
+           money(x.wearCost),
+           money(x.feeCost),
+           money(x.net),
+         ]),
+       )
+ }
  <div class="row">${b("Back to dispatch", "_tab", "desk") + (!r.complete ? b("Settle remaining hours", "finish", "aware", "primary") : "")}</div></div>`,
     label: labels[s.rule],
     metrics: {

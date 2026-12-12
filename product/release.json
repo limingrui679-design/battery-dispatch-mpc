@@ -13,7 +13,7 @@
     "stress": 0
   },
   "assets": {
-    "app.js": "8511a86acdeba5423e6ed4cfff1beebca831c1733de30aaebd8ccca082b9c227",
+    "app.js": "ccd1e47fff7a3cf2310165de6562116faaf3b962c9704062ba90cfa61573a5d9",
     "battery-license.txt": "ecc0c68f372305cfa115af305abcf10ec7d22affb030355d0290d15296e9deb7",
     "battery-source.json": "ece2dabc179bb81d3b638d90d7b7e3bdd1ebc0ac38daf1bd66c4c8998504f393",
     "battery.js": "63cb81b1d2887db4f46bdde217a9c67026d2d24a9e9cfe6e1fd7b39fe04bedf8",

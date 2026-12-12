@@ -219,6 +219,12 @@ async function main() {
         await p.waitForSelector("main[aria-busy=false] h1");
         A.equal(await p.locator("nav .active").getAttribute("data-v"), tab);
         await assertLinks(p);
+        if (name === "battery" && tab === "ledger") {
+          A.equal(await p.locator("main table").count(), 0);
+          await p.locator('button[data-a="finish"]').first().click();
+          await p.waitForSelector("main tbody tr");
+          A.equal(await p.locator("main tbody tr").count(), 24);
+        }
         const guide = p.locator(".study-guide");
         await guide.locator("summary").focus();
         await p.keyboard.press("Enter");
