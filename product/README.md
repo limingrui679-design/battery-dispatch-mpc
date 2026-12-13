@@ -95,3 +95,15 @@ On 91 new dates in Q2 2025, solve the day-ahead plan and hourly feedback again a
 This is a 1 MWh price-taking simulation with assumed costs. It excludes capital costs, bid acceptance and market impact. The 13 weeks may not represent other seasons.
 
 [Compare the results](https://battery-dispatch.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
+
+## What did the worst winter dispatch days cost?
+
+At $30/MWh wear, hourly dispatch averaged +$4.72 per zone-day in winter 2025/26. Its worst nine dates averaged −$28.52 versus −$14.17 a year earlier, with a $111.42 loss on January 25.
+
+Pair 90 calendar dates in two December–February winters. Keep the 2023 predictor, two-hour delay and $1 change fee fixed. Solve both policies at each wear rate and average three zones per date. A spike day exceeds the 2023 95th percentile of daily maximum real-time prices.
+
+These simulations settle a price-taking 1 MWh device at historical real-time prices. Spike labels are retrospective. Two winters provide limited independent weather episodes.
+
+[Explore all 6 comparisons](https://battery-dispatch.limingrui2.chatgpt.site/?test=0.0) · [Run the experiment](validation/extension/README.md) · [Inspect the results](validation/extension/results.json)
+
+Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.

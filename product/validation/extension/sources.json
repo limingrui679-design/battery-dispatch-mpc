@@ -1,0 +1,50 @@
+{
+  "20251101damlbmp_zone_csv.zip": {
+    "url": "https://mis.nyiso.com/public/csv/damlbmp/20251101damlbmp_zone_csv.zip",
+    "sha256": "a7761c608e37da08982b9514929726318f46faf3ec4920933dabbb9476ce8698",
+    "bytes": 108869,
+    "monthly_files": 30
+  },
+  "20251101rtlbmp_zone_csv.zip": {
+    "url": "https://mis.nyiso.com/public/csv/rtlbmp/20251101rtlbmp_zone_csv.zip",
+    "sha256": "126b127d37da87a81312750dca2c8eb8815ea844383006f9abccee48f4dcdec9",
+    "bytes": 112705,
+    "monthly_files": 30
+  },
+  "20251201damlbmp_zone_csv.zip": {
+    "url": "https://mis.nyiso.com/public/csv/damlbmp/20251201damlbmp_zone_csv.zip",
+    "sha256": "c4ea75c17f000ffa0a03196ebc7ed83cb3870c2b0c6e82c749ade312902a9cb9",
+    "bytes": 122191,
+    "monthly_files": 31
+  },
+  "20251201rtlbmp_zone_csv.zip": {
+    "url": "https://mis.nyiso.com/public/csv/rtlbmp/20251201rtlbmp_zone_csv.zip",
+    "sha256": "53e3dde7e2cfce54d6363b180e620c408be9016ec423d69ba030d73771daecb0",
+    "bytes": 124869,
+    "monthly_files": 31
+  },
+  "20260101damlbmp_zone_csv.zip": {
+    "url": "https://mis.nyiso.com/public/csv/damlbmp/20260101damlbmp_zone_csv.zip",
+    "sha256": "c013ec7661a85cd5de24ebe60934946db62bbb7f9a664067a2b3baf004278d15",
+    "bytes": 122297,
+    "monthly_files": 31
+  },
+  "20260101rtlbmp_zone_csv.zip": {
+    "url": "https://mis.nyiso.com/public/csv/rtlbmp/20260101rtlbmp_zone_csv.zip",
+    "sha256": "a50da94b514dc5988cc777b3d7f75481eeb931e8d7429c6d467c4581b4e69dbb",
+    "bytes": 128844,
+    "monthly_files": 31
+  },
+  "20260201damlbmp_zone_csv.zip": {
+    "url": "https://mis.nyiso.com/public/csv/damlbmp/20260201damlbmp_zone_csv.zip",
+    "sha256": "989be68d48e8c4c3ab29f2e34c29e7d9d76759ca268d236c9bc3010d34a061ca",
+    "bytes": 107083,
+    "monthly_files": 28
+  },
+  "20260201rtlbmp_zone_csv.zip": {
+    "url": "https://mis.nyiso.com/public/csv/rtlbmp/20260201rtlbmp_zone_csv.zip",
+    "sha256": "1cdb7cf4bb199e372000fe754182869827c22644a377d2859a69492261d8f9de",
+    "bytes": 112221,
+    "monthly_files": 28
+  }
+}
