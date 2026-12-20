@@ -18,3 +18,7 @@ jobs:
           python -m unittest discover -s tools -p test_publication_lag.py
           python -m comparisons.publication_lag > "$RUNNER_TEMP/comparison.csv"
           diff -u comparisons/publication-lag.csv "$RUNNER_TEMP/comparison.csv"
+      - name: Rebuild all cross-zone settlements and donor comparisons
+        run: |
+          python -m unittest tools.test_zone_transfer
+          python -m comparisons.zone_transfer

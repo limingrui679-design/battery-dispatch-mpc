@@ -115,7 +115,7 @@ def fetch(item, cache, pins):
     raise ValueError(f"could not validate {name}")
 
 
-def extract(cache, pins, out):
+def extract(cache, pins, out, zones=ZONES):
     market_hours = defaultdict(lambda: defaultdict(list))
     daily_row_counts = defaultdict(int)
     for name in sorted(pins):
@@ -134,7 +134,7 @@ def extract(cache, pins, out):
                     )
                     for row in reader:
                         zone = row["Name"].strip()
-                        if zone not in ZONES:
+                        if zone not in zones:
                             continue
                         price = Decimal(row["LBMP ($/MWHr)"])
                         if not price.is_finite() or price * 100 != int(price * 100):
@@ -159,18 +159,18 @@ def extract(cache, pins, out):
     for day in dates:
         counts = {
             f"{zone}/{key}": len(market_hours[day, zone][key])
-            for zone in ZONES
+            for zone in zones
             for key in MARKETS
         }
         off = any(
             sorted(h for h, _ in market_hours[day, z][k]) != list(range(24))
-            for z in ZONES
+            for z in zones
             for k in MARKETS
         )
         if off:
             excluded.append({"day": day, "source_row_counts": counts})
             continue
-        for zone in ZONES:
+        for zone in zones:
             a = dict(market_hours[day, zone]["da"])
             b = dict(market_hours[day, zone]["rt"])
             for h in range(24):
@@ -181,11 +181,11 @@ def extract(cache, pins, out):
     (out / "coverage.json").write_text(
         json.dumps(
             {
-                "zones": ZONES,
+                "zones": zones,
                 "source_dates": len(dates),
                 "complete_dates": len(dates) - len(excluded),
                 "excluded_days": excluded,
-                "raw_source_rows_for_three_zones": dict(daily_row_counts),
+                ("raw_source_rows_for_three_zones" if zones == ZONES else "raw_source_rows"): dict(daily_row_counts),
                 "matched_zone_hours": written,
                 "uncompressed_sha256": hashlib.sha256(raw).hexdigest(),
             },

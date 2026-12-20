@@ -27,6 +27,7 @@ With an illustrative **$1 charge per amended hour**, ordinary feedback earned **
 
 | Investigate | Evidence |
 | --- | --- |
+| Can the model travel to eight more price zones? | [Three frozen calibrations, two periods and 5,792 verified dispatch paths](comparisons/zone-transfer/) |
 | Does the 2024 winner still win in the next quarter? | [2025 Q1 results across fees and zones](comparisons/NEXT_QUARTER.md) |
 | How wear costs or delayed prices change schedules | [Full study and original 96-day benchmark](STUDY.md) |
 | How much a schedule change costs at each fee | [Zone-day settlements and paired intervals](comparisons/AMENDMENTS.md) |
