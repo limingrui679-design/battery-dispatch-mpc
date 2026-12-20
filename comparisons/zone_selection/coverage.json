@@ -1,0 +1,21 @@
+{
+  "complete_dates": 276,
+  "excluded_days": [],
+  "matched_zone_hours": 52992,
+  "raw_source_rows": {
+    "da": 52992,
+    "rt": 52992
+  },
+  "source_dates": 276,
+  "uncompressed_sha256": "cd9e1fd77b5428f4fd1781de3d5b2308348ae011cd6e86c12cdf438e14b16b21",
+  "zones": [
+    "CAPITL",
+    "CENTRL",
+    "DUNWOD",
+    "GENESE",
+    "HUD VL",
+    "MHK VL",
+    "MILLWD",
+    "NORTH"
+  ]
+}

@@ -22,3 +22,9 @@ jobs:
         run: |
           python -m unittest tools.test_zone_transfer
           python -m comparisons.zone_transfer
+      - name: Replay matched autumn dispatch, policy selection and date deletions
+        run: |
+          python -m unittest tools.test_zone_selection
+          python -m comparisons.zone_selection.market
+          python -m comparisons.zone_selection.audit
+          python -m comparisons.zone_selection.influence
