@@ -6,6 +6,22 @@ Change the next hour of a storage schedule. Compare the settlement after amendme
 
 [![Dispatch · desktop screenshot](screens/desktop.png)](https://battery-dispatch.limingrui2.chatgpt.site/#desk)
 
+## What if seven days of controller results go missing?
+
+[Try a one-day deletion](https://battery-dispatch.limingrui2.chatgpt.site/?view=gaps&season=2025&rule=pooled&length=1&start=14#desk) or [withhold a full week](https://battery-dispatch.limingrui2.chatgpt.site/?view=gaps#desk). Positive bars mean higher simulated profit than keeping the day-ahead bid. The first comparison drops a date range from scoring. The second also withholds those results from the 28-day moving history used for subsequent choices. Market prices and physical actions available to the underlying controllers stay fixed.
+
+In 2025 the pooled rule gained $0.374 per zone-day across eight NYISO zones. Excluding September 10–16 from scoring raises that mean to $0.443. Recomputing the later choices without those scores changes 160 zone decisions and brings the mean to −$0.238. Of 55 overlapping weekly deletions, 13 leave a loss. These windows share most of their observations, so that count measures sensitivity to dates.
+
+[Daily policy profits and methods](https://github.com/limingrui679-design/battery-dispatch-mpc/tree/6d0bc764c50c72a77cbbd4401fce6bbcfd132235/comparisons/zone_selection) · [Python replay](decisions/check.py) · [Independent direct sums](decisions/independent.mjs)
+
+The first implementation subtracts missing intervals from integer prefix sums. The second sums eligible days from scratch. Both keep day D−1 out of selection, leave gaps unfilled and compare on the same remaining calendar. Export a season to see all 61 one-day or 55 seven-day windows, including which one is selected. The 2024–26 replays start fresh each year.
+
+Open **View rows** for the underlying values. **Share view** opens a link with only the study settings. **Export CSV** downloads the visible comparison.
+
+From `product/`, run `python3 decisions/check.py` with Python 3.11+ to verify the public data against the repository. `npm test` runs this check. `npm run test:browser` exercises every setting at mobile and desktop widths, then checks exported rows against the table.
+
+[![Interactive comparison with the starting settings](screens/decisions.png)](https://battery-dispatch.limingrui2.chatgpt.site/?view=gaps#desk)
+
 ## Try it
 
 Finish the default LONGIL day on 24 December 2024. The fixed schedule settles at −$17.05, ordinary replanning at $54.22 and fee-aware replanning at $48.23. Try 5 December in Fees & risk and check whether the ordering survives.

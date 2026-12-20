@@ -4,6 +4,8 @@
 
 Change the next hour of a storage schedule. Compare the settlement after amendment fees and wear.
 
+[Remove a week of policy scores](https://battery-dispatch.limingrui2.chatgpt.site/?view=gaps#desk). Pooled selection beats the unchanged bid on the full 2025 sample. With September 10–16 withheld from both scoring and later decisions, it falls behind.
+
 <details>
 <summary>Preview on desktop and mobile</summary>
 
